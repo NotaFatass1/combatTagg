@@ -88,9 +88,18 @@ public final class CombatTagPlugin extends JavaPlugin implements Listener {
         tagged.remove(event.getPlayer().getUniqueId());
     }
 
-    @EventHandler
+        @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        tagged.remove(event.getPlayer().getUniqueId());
+        Player player = event.getPlayer();
+        boolean wasInCombat = isTagged(player);
+        tagged.remove(player.getUniqueId());
+
+        // Don't punish people when the server itself is shutting down
+        if (wasInCombat && !getServer().isStopping() && !player.isDead()) {
+            player.setHealth(0.0);
+            getServer().broadcast(Component.text(
+                    player.getName() + " logged out in combat and died!", NamedTextColor.RED));
+        }
     }
 
     // ---- Action bar countdown ----
