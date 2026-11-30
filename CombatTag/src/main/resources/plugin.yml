@@ -1,0 +1,9 @@
+name: CombatTag
+version: '1.0'
+main: com.example.combattag.CombatTagPlugin
+api-version: '26.3'
+description: Combat timer on the action bar that blocks commands while in combat.
+permissions:
+  combattag.bypass:
+    description: Lets a player use commands while in combat.
+    default: false
